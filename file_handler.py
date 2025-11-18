@@ -127,7 +127,7 @@ class FileHandler:
         return results
 
 if __name__ == "__main__":
-    fh = FileHandler("Instamart-coverletter.pdf")
+    fh = FileHandler("Instamart-coverletter.pdf", model_name="nomic-embed-text:latest")
     chunks = fh.get_chunks()
     
     print(f"Total chunks: {len(chunks)}\n")
@@ -139,13 +139,10 @@ if __name__ == "__main__":
     print("\n\n\n")
     print("=====================")
     vector = fh.get_embeddings()
-    # print(vector)  # Show the first 100 characters of the vector
-
+    
     fh.create_index()
 
-    results = fh.search(query='''My
-primary tech stack has been around Python and FastAPI, with occasional use cases for JavaScript
-and Express. I have worked on containerizing their application, building CI/CD pipelines, hosting''')
+    results = fh.search(query="Suitcase")
     
     print("\n--- Search Results ---")
     for i, (chunk, distance) in enumerate(results, 1):
